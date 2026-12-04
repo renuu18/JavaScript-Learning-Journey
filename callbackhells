@@ -1,0 +1,109 @@
+
+// Arithmetic using Callbacks
+
+function sum(val, callback) {
+    callback(val + 10);
+}
+
+function sub(val, callback) {
+    callback(val - 5);
+}
+
+function mul(val, callback) {
+    callback(val * 5);
+}
+
+function div(val, callback) {
+    callback(val / 2);
+}
+
+// Individual Callback Operations
+
+sum(10, (sums) => {
+    console.log(sums);
+});
+
+sub(20, (subs) => {
+    console.log(subs);
+});
+
+mul(15, (muls) => {
+    console.log(muls);
+});
+
+div(75, (divs) => {
+    console.log(divs);
+});
+
+// Callback Hell - Arithmetic Operations
+
+sum(10, (summ) => {
+    console.log(summ);
+
+    sub(summ, (subb) => {
+        console.log(subb);
+
+        mul(subb, (mull) => {
+            console.log(mull);
+
+            div(mull, (divv) => {
+                console.log(divv);
+            });
+        });
+    });
+});
+
+
+// Order Processing Using Callbacks
+
+function orderPlaced(callback) {
+    callback("Order placed");
+}
+
+function dispatch(callback) {
+    callback("Dispatch successful");
+}
+
+function shipping(callback) {
+    callback("Shipping successful");
+}
+
+function deliver(callback) {
+    callback("Delivered successfully");
+}
+
+// Individual Callback Execution
+
+orderPlaced((response) => {
+    console.log(response);
+});
+
+dispatch((status) => {
+    console.log(status);
+});
+
+shipping((res) => {
+    console.log(res);
+});
+
+deliver((res) => {
+    console.log(res);
+});
+
+// Callback Hell - Order Processing
+
+orderPlaced((response) => {
+    console.log(response);
+
+    dispatch((status) => {
+        console.log(status);
+
+        shipping((res) => {
+            console.log(res);
+
+            deliver((res) => {
+                console.log(res);
+            });
+        });
+    });
+});
