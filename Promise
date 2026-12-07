@@ -1,0 +1,103 @@
+
+// 1. Arithmetic Operations using Promises
+
+function sum(val) {
+    return new Promise((res, rej) => {
+        res(val + val);
+    });
+}
+
+function sub(val) {
+    return new Promise((res, rej) => {
+        res(val - 4);
+    });
+}
+
+function mul(val) {
+    return new Promise((res, rej) => {
+        setTimeout(() => {
+            res(val * 2);
+        }, 3000);
+    });
+}
+
+function div(val) {
+    return new Promise((res, rej) => {
+        res(val / 2);
+    });
+}
+
+// Promise Chaining
+
+console.log("Arithmetic Operations:");
+
+sum(10)
+    .then((res) => {
+        console.log("Sum:", res);
+        return sub(res);
+    })
+    .then((res) => {
+        console.log("Subtraction:", res);
+        return mul(res);
+    })
+    .then((res) => {
+        console.log("Multiplication:", res);
+        return div(res);
+    })
+    .then((res) => {
+        console.log("Division:", res);
+    })
+    .catch((err) => {
+        console.log("Error:", err);
+    });
+
+
+// 2. Order Processing using Promises
+
+function order() {
+    return new Promise((res, rej) => {
+        res("Order Placed");
+    });
+}
+
+function dispatch() {
+    return new Promise((res, rej) => {
+        res("Dispatch Success");
+    });
+}
+
+function shipping() {
+    return new Promise((res, rej) => {
+        res("Shipping Success");
+    });
+}
+
+function deliver() {
+    return new Promise((res, rej) => {
+        res("Delivered Successfully");
+    });
+}
+
+// Promise Chaining
+
+console.log("Order Processing:");
+
+order()
+    .then((res) => {
+        console.log(res);
+        return dispatch();
+    })
+    .then((res) => {
+        console.log(res);
+        return shipping();
+    })
+    .then((res) => {
+        console.log(res);
+        return deliver();
+    })
+    .then((res) => {
+        console.log(res);
+    })
+    .catch((err) => {
+        console.log("Error:", err);
+    });
