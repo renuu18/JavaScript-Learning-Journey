@@ -1,0 +1,154 @@
+# JavaScript Array Methods Practice
+
+### 1. Push, Pop, and Shift Methods
+
+**Question:** Create an array of movie names. Add a new movie using `push()`, display all elements using a for loop, and remove elements using `pop()` and `shift()`.
+
+```javascript
+let arr = ["Paradise", "Friends", "Avengers", "Inception", "Interstellar"];
+
+arr.push("The Dark Knight");
+console.log(arr);
+
+for (i = 0; i < arr.length; i++) {
+    console.log(arr[i]);
+}
+
+console.log(arr.pop());
+console.log(arr.shift());
+```
+
+### 2. Reverse an Array Using a For Loop
+
+**Question:** Reverse an array by traversing it from the last index to the first index using a for loop.
+
+```javascript
+for (i = arr.length - 1; i >= 0; i--) {
+    console.log(arr[i]);
+}
+```
+
+### 3. Find Even and Odd Numbers and Their Sums
+
+**Question:** Given an array of numbers, find the even and odd numbers and calculate their respective sums.
+
+```javascript
+let newArr = [12, 3, 5, 6, 22, 56, 29];
+
+let evenSum = 0;
+let oddSum = 0;
+
+for (i = 0; i < newArr.length; i++) {
+    if (newArr[i] % 2 == 0) {
+        evenSum = evenSum + newArr[i];
+    } else if (newArr[i] % 2 != 0) {
+        oddSum = oddSum + newArr[i];
+    }
+}
+
+console.log(evenSum);
+console.log(oddSum);
+```
+
+### 4. Separate Different Data Types into New Arrays
+
+**Question:** Given a heterogeneous array containing strings, numbers, booleans, and objects, separate each data type into individual arrays using `typeof` and `push()`.
+
+```javascript
+let arr = ["apple", "banana", "mango", "banana", 3, 4, 5, 6, true, {name: "object"}];
+
+let num = [];
+let str = [];
+let bool = [];
+let obj = [];
+
+for (i = 0; i < arr.length; i++) {
+    if (typeof arr[i] === "number") {
+        num.push(arr[i]);
+    } else if (typeof arr[i] === "string") {
+        str.push(arr[i]);
+    } else if (typeof arr[i] === "boolean") {
+        bool.push(arr[i]);
+    } else if (typeof arr[i] === "object") {
+        obj.push(arr[i]);
+    }
+}
+
+console.log(num);
+console.log(str);
+console.log(bool);
+console.log(obj);
+```
+
+### 5. Concatenate Two Arrays Using concat()
+
+**Question:** Create two arrays of numbers and combine them into a single array using the `concat()` method.
+
+```javascript
+let arr1 = [1, 2, 3, 4, 5, 6];
+let arr2 = [7, 8, 9, 9, 8, 7];
+
+console.log(arr1.concat(arr2));
+```
+
+### 6. Add, Remove, and Replace Elements Using splice()
+
+**Question:** Given an array of numbers, remove three elements starting from index 3 and insert three new elements in their place using `splice()`.
+
+```javascript
+let arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+arr.splice(3, 3, 40, 50, 60);
+
+console.log(arr);
+```
+
+### 7. Extract Weekdays Using slice()
+
+**Question:** Create an array containing the seven days of the week. Use the `slice()` method to extract only the weekdays without modifying the original array.
+
+```javascript
+let arr = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+
+let weekdays = arr.slice(1, 6);
+
+console.log(arr);
+console.log(weekdays);
+```
+
+### 8. Convert an Array into a String Using join()
+
+**Question:** Create an array of words that form a sentence. Use the `join()` method to combine all the words into a single string with spaces between them.
+
+```javascript
+let arr = ["Hello", "world", "this", "is", "a", "sentence"];
+
+let sentence = arr.join(" ");
+
+console.log(sentence);
+```
+
+### 9. Sort Array Elements in Ascending Order
+
+**Question:** Create an array of random numbers and use the `sort()` method with a comparison function to arrange the elements in ascending order.
+
+```javascript
+let arr = [10, 13, 18, 6, 15];
+
+let sorted = arr.sort((a, b) => a - b);
+
+console.log(sorted);
+```
+
+### Array Methods Covered
+
+- push()
+- pop()
+- shift()
+- concat()
+- splice()
+- slice()
+- join()
+- sort()
+- typeof operator
+- for loop
