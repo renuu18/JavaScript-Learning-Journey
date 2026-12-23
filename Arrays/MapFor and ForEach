@@ -1,0 +1,20 @@
+// let arr=[1,2,3,4,5]
+
+// let n=arr.map((x)=>x*2);
+
+// let n=arr.filter((x)=>x%2==0)
+// console.log(n)
+
+let arr=["html","css","js"];
+    let n=[];
+    for(i=0;i<arr.length;i++){
+        n.push(arr[i].toUpperCase());
+    }
+    console.log(n);
+
+    arr.forEach((x)=>{
+        console.log(x.toUpperCase());
+    })
+   
+
+    
